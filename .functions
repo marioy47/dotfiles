@@ -54,7 +54,7 @@ function wpengine-ssh {
 		echo 'ssh-wpengine <environment>'
 		return
 	fi
-	ssh -i ~/.ssh/wpengine_ed25519 -o IdentitiesOnly=yes $1@$1.ssh.wpengine.net
+	ssh -i ~/.ssh/wpengine_ed25519 -o IdentitiesOnly=yes $1@$1.ssh.wpengine.net $2 $3
 }
 
 # Execute Elementor's, and Elementor PRO, db upgrade on a list of WPEngine installs
@@ -71,6 +71,7 @@ function wpengine-elementor-update {
 	done
 }
 
+# Update all WordPress plugins for a WP Engine install. And then make any elementor db upgrades.
 function wpengine-update-plugins {
 	for install in "$@"; do
 		echo "Updating all plugins from ${install}"
@@ -81,6 +82,7 @@ function wpengine-update-plugins {
 	done
 }
 
+# Re-start a TMUX session with the given name. If the session already exists it will connect to it.
 function tm {
 	NAME="default"
 	if [ "$1" != "" ]; then
