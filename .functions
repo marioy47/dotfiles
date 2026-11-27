@@ -91,4 +91,28 @@ function tm {
 	tmux new-session -A -s "${NAME}"
 }
 
+# Interactive search of passwords in the terminal
+bws() {
+	# Make sure the agent is unlocked before fzf takes over the terminal
+	rbw unlocked >/dev/null 2>&1 || rbw unlock || return 1
+
+	local selection id name user totp
+	selection=$(rbw list --fields id,name,user |
+		fzf --with-nth=2.. --delimiter=$'\t' --query="${1:-}")
+
+	[ -z "$selection" ] && return 1 # you pressed Esc in fzf
+
+	id=$(printf '%s' "$selection" | cut -f1)
+	name=$(printf '%s' "$selection" | cut -f2)
+	user=$(printf '%s' "$selection" | cut -f3)
+	totp=$(rbw code "$id")
+
+	rbw get "$id" | pbcopy # xclip -sel clip or wl-copy on Linux
+	echo "${name} — user: ${user:-（none)}"
+	if [ ! -z "$totp" ]; then
+		echo "OTP: $totp"
+	fi
+	echo "Password copied."
+}
+
 # vim: syntax=sh ts=4 sw=4 et

@@ -2,12 +2,17 @@
 theme = "TokyoNight Moon"
 window-decoration = none
 quit-after-last-window-closed = true
+macos-option-as-alt = right
+
+# Herdr Agents Font
+font-family = "Herdr Agent Icons Max"
+font-codepoint-map = U+E1A0-U+E1B0="Herdr Agent Icons Max"
 
 # Jet Brains Mono Font
 adjust-cell-height = 30%
 adjust-cell-width = -7%
 font-family = "JetBrainsMono Nerd Font"
-font-size = 14
+font-size = 14.5
 font-thicken = true
 font-thicken-strength = 100
 

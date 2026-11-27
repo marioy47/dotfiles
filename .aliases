@@ -45,3 +45,6 @@ alias bat="bat --theme=gruvbox-dark"
 
 # Use btop instead of top or htop
 alias htop="btop"
+
+# Use a diferent .claude for a client
+alias clttt='CLAUDE_CONFIG_DIR="$HOME/.claude-ttt" claude'

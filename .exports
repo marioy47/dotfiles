@@ -38,3 +38,9 @@ export PATH="/Users/mario/.lando/bin${PATH+:$PATH}" #landopath
 
 # Obsidian CLI <https://obsidian.md/help/cli#macOS>
 export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+
+# The terminal browser App
+export PATH="/Users/mario/.local/bin:$PATH"
+
+# Disable Google Skills telemetry:
+export DISABLE_TELEMETRY=1
